@@ -51,5 +51,5 @@ export const meta: ToolMeta = {
         'It combines an optional waist circumference, sex, and age with one Korean adult result, but does not put a named WHO category and WHO healthy-weight range beside the Korean result. Betterbit keeps the adult comparison focused and updates both standards from height and weight alone. (Strength: it can use age and sex to direct users aged 2–19 to child BMI percentiles, and offers an optional waist-circumference assessment.)',
     },
   ],
-  related: ['calorie-calculator', 'weight-converter', 'length-converter', 'age-calculator'],
+  related: ['calorie-calculator', 'weight-converter', 'length-converter', 'age-calculator', 'clothing-size-converter'],
 };

@@ -33,5 +33,5 @@ export const meta: ToolMeta = {
         'It supports eight dialects but still reformats after a click on 포맷, and its FAQ promises only that whitespace and keyword case change, without a visible check that they did. Betterbit shows the refusal when its check fails. (Strength: a short, clear Korean explanation of what formatting changes.)',
     },
   ],
-  related: ['json-formatter', 'yaml-json', 'regex-tester'],
+  related: ['json-formatter', 'yaml-json', 'regex-tester', 'diff-checker-code'],
 };

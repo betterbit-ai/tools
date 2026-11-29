@@ -52,5 +52,6 @@ export const meta: ToolMeta = {
     'gpa-calculator',
     'fraction-calculator',
     'exchange-rate',
+    'electricity-bill-kr',
   ],
 };

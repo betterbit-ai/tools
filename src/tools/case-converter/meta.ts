@@ -36,5 +36,7 @@ export const meta: ToolMeta = {
     'text-diff',
     'find-and-replace',
     'reverse-text',
+    'word-frequency',
+    'markdown-editor',
   ],
 };

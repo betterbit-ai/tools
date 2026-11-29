@@ -42,5 +42,6 @@ export const meta: ToolMeta = {
     'html-entities',
     'yaml-json',
     'css-minifier',
+    'diff-checker-code',
   ],
 };

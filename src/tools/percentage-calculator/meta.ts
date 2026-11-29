@@ -34,5 +34,6 @@ export const meta: ToolMeta = {
     'compound-interest',
     'ratio-calculator',
     'average-calculator',
+    'electricity-bill-kr',
   ],
 };

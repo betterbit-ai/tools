@@ -43,5 +43,6 @@ export const meta: ToolMeta = {
     'sql-formatter',
     'css-minifier',
     'screen-resolution',
+    'diff-checker-code',
   ],
 };

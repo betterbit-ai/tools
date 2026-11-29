@@ -97,8 +97,8 @@
 | fancy-text             | 특수 폰트 텍스트  | fancy text generator                 | 인스타 바이오용 유니코드 서체                         | P1  | live |
 | invisible-character    | 공백 문자         | invisible character / 투명 문자      | 복사 한 번, 플랫폼별 동작 안내                        | P1  | live |
 | reverse-text           | 텍스트 뒤집기     | reverse text                         | 거꾸로, 상하 뒤집기                                   | P2  | live |
-| word-frequency         | 단어 빈도         | word frequency counter               | CJK 분절, CSV 내보내기                                | P2  | todo |
-| markdown-editor        | 마크다운 미리보기 | markdown editor online               | 실시간 미리보기, HTML 복사                            | P2  | todo |
+| word-frequency         | 단어 빈도         | word frequency counter               | CJK 분절, CSV 내보내기                                | P2  | live |
+| markdown-editor        | 마크다운 미리보기 | markdown editor online               | 실시간 미리보기, HTML 복사                            | P2  | live |
 | character-map          | 특수문자표        | special characters / 특수문자        | 한국어 키보드 특수문자(ㅁ+한자) 카테고리              | P1  | live |
 
 | text-cleaner | 텍스트 정리 | clean up text / 텍스트 정리 | 줄바꿈·공백·스마트 따옴표·제로폭 문자를 목적별로 한 번에 정리 | P1 | todo |
@@ -153,7 +153,7 @@
 | pyeong-calculator       | 평수 계산기          | 평수 계산 / 평 제곱미터                                          | 공급·전용 면적 설명                                                                                           | P1  | live |
 | ratio-calculator        | 비율 계산기          | ratio calculator / 비례식 계산                                   | 화면비, 레시피 비율                                                                                           | P2  | live |
 | average-calculator      | 평균 계산기          | average calculator                                               | 평균, 중앙값, 최빈값, 표준편차 한번에                                                                         | P2  | live |
-| electricity-bill-kr     | 전기요금 계산기      | 전기요금 계산기                                                  | 누진 구간 시각화                                                                                              | P2  | todo |
+| electricity-bill-kr     | 전기요금 계산기      | 전기요금 계산기                                                  | 누진 구간 시각화                                                                                              | P2  | live |
 | exchange-rate           | 환율 계산기          | currency converter / 환율 계산기                                 | 실제 제시 환율·수수료·실질 환율을 함께 계산                                                                   | P1  | live |
 | weekly-holiday-pay-kr   | 주휴수당 계산기      | weekly holiday pay korea / 주휴수당 계산기, 주휴수당 조건        | 요일별 근무시간 입력 → 주휴 발생 여부(주 15시간·개근)와 금액, 월급 환산, 2026 최저임금 비교, 미발생 이유 표시 | P0  | live |
 | annual-leave-kr         | 연차 계산기          | annual leave calculator korea / 연차 계산기, 연차 일수, 연차수당 | 입사일 기준·회계연도 기준 둘 다, 1년 미만 월 단위 연차, 퇴사 시 미사용 연차수당                               | P0  | live |
@@ -185,7 +185,7 @@
 | speed-converter         | 속도 변환      | mph to kmh                                  | 페이스(분/km) 변환            | P1  | live                                |
 | data-size-converter     | 데이터 크기    | mb to gb / 용량 변환                        | 1000 vs 1024 둘 다 표시       | P1  | live                                |
 | shoe-size-converter     | 신발 사이즈    | shoe size conversion / 신발 사이즈 표       | 브랜드별 차이 안내            | P1  | live                                |
-| clothing-size-converter | 옷 사이즈      | clothing size chart / 옷 사이즈 변환        | 국가별 표                     | P2  | todo                                |
+| clothing-size-converter | 옷 사이즈      | clothing size chart / 옷 사이즈 변환        | 국가별 표                     | P2  | live                                |
 | number-base-converter   | 진법 변환      | binary to decimal / 진법 변환               | 실시간 다중 진법              | P1  | live                                |
 | roman-numerals          | 로마 숫자      | roman numeral converter                     | 양방향 + 규칙 설명            | P2  | skip (구글 검색창 위젯이 바로 답함) |
 | korean-number           | 숫자 한글 변환 | 숫자 한글 변환 / 금액 한글                  | 수표·계약서용 "일금 ○○원정"   | P1  | live                                |
@@ -204,7 +204,7 @@
 | hash-generator    | 해시 생성        | sha256 generator / md5                     | 파일 해시, Web Crypto                | P1  | live |
 | jwt-decoder       | JWT 디코더       | jwt decode                                 | 만료 시간 사람이 읽는 형태로         | P1  | live |
 | regex-tester      | 정규식 테스트    | regex tester                               | 매치 하이라이트, 설명                | P1  | live |
-| diff-checker-code | 코드 비교        | diff checker                               | 구문 하이라이트 diff                 | P2  | todo |
+| diff-checker-code | 코드 비교        | diff checker                               | 구문 하이라이트 diff                 | P2  | live |
 | cron-parser       | Cron 해석        | cron expression                            | 다음 실행 시각 목록, 일·요일 OR 규칙 | P2  | live |
 | color-converter   | 색상 변환        | hex to rgb                                 | OKLCH 포함, 대비율                   | P1  | live |
 | css-minifier      | CSS/JS 압축      | minify css                                 | JS 줄바꿈 유지, gzip 실측            | P2  | live |

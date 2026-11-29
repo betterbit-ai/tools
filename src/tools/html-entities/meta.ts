@@ -33,5 +33,5 @@ export const meta: ToolMeta = {
         'Encoding is limited to two choices (the five HTML characters or everything non-ASCII) and its reference table lists 18 entities, with no way to ask for hexadecimal output. Betterbit offers three levels, named/decimal/hex output and decodes the full HTML 5 table. (Strength: a Korean copy table you can click to copy, and an explanation of when each level is needed.)',
     },
   ],
-  related: ['url-encoder', 'base64', 'character-map', 'text-diff'],
+  related: ['url-encoder', 'base64', 'character-map', 'text-diff', 'markdown-editor'],
 };

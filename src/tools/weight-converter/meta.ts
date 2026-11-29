@@ -395,6 +395,7 @@ export const meta: ToolMeta = {
     'area-converter',
     'volume-converter',
     'shoe-size-converter',
+    'clothing-size-converter',
   ],
   variants,
 };

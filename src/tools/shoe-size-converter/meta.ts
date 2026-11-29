@@ -33,5 +33,5 @@ export const meta: ToolMeta = {
         'The page presents three separate conversion directions and a “계산하기” action, and repeats Coupang Partners affiliate disclosures and shopping links through the page. Betterbit accepts any of six systems as the input and updates every result live in one focused comparison. (Strength: it includes several brand-specific editorial fit suggestions.)',
     },
   ],
-  related: ['length-converter', 'weight-converter', 'temperature-converter'],
+  related: ['length-converter', 'weight-converter', 'temperature-converter', 'clothing-size-converter'],
 };

@@ -781,6 +781,8 @@ export const meta: ToolMeta = {
     'find-and-replace',
     'pdf-to-text',
     'image-to-text',
+    'word-frequency',
+    'markdown-editor',
   ],
   variants,
 };
