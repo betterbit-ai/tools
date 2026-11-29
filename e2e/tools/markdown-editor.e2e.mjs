@@ -94,10 +94,15 @@ export default async function (t) {
   t.assert(file.name === 'document.md', `unexpected filename ${file.name}`);
   t.assert(file.bytes.toString('utf8').includes('# Kept'), 'the downloaded file does not hold the source');
 
-  // ── 10. The Korean page labels the panes in Korean.
+  // ── 10. The Korean page labels the panes in Korean and opens with a Korean sample.
+  await page.addInitScript(() => localStorage.clear());
   await t.open('/ko/markdown-editor');
   await page.waitForTimeout(700);
   t.assert(/미리보기/.test(await page.locator('main').innerText()), 'the Korean page kept English labels');
+  t.assert(
+    (await page.locator('#md-source').inputValue()).includes('릴리스 노트'),
+    'the Korean page opened with the English sample',
+  );
   await page.locator('#md-source').fill('## 제목\n\n**굵게** 그리고 `코드`');
   await page.waitForTimeout(400);
   const koHtml = await page.locator('#md-preview').innerHTML();
