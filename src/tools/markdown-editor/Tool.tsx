@@ -9,7 +9,7 @@ const DRAFT_KEY = 'tools:markdown-editor:draft';
 const VIEW_KEY = 'tools:markdown-editor:view';
 type View = 'split' | 'write' | 'preview';
 
-const SAMPLE = `# Release notes
+const SAMPLE_EN = `# Release notes
 
 A **small** editor that keeps your draft in this browser.
 
@@ -28,7 +28,27 @@ A **small** editor that keeps your draft in this browser.
 - [ ] Paste the HTML into the site
 `;
 
-export default function MarkdownEditor({ ui }: ToolProps<UI>) {
+const SAMPLE_KO = `# 릴리스 노트
+
+초안을 이 브라우저에 보관하는 **작은** 에디터입니다.
+
+## 바뀐 것
+
+- 표, 할 일 목록, 코드 블록
+- [링크](https://example.com)는 새 탭에서 열립니다
+- *Ctrl/⌘ + B*로 굵게
+
+| 항목 | 상태 |
+| --- | :---: |
+| 미리보기 | 완료 |
+| 내보내기 | 완료 |
+
+- [x] 초안 쓰기
+- [ ] 사이트에 HTML 붙여넣기
+`;
+
+export default function MarkdownEditor({ locale, ui }: ToolProps<UI>) {
+  const sample = locale === 'ko' ? SAMPLE_KO : SAMPLE_EN;
   const [source, setSource] = useState('');
   const [view, setView] = useState<View>('split');
   const [saveFailed, setSaveFailed] = useState(false);
@@ -40,10 +60,10 @@ export default function MarkdownEditor({ ui }: ToolProps<UI>) {
   };
 
   useEffect(() => {
-    setSource(safeStorage.get(DRAFT_KEY) ?? SAMPLE);
+    setSource(safeStorage.get(DRAFT_KEY) ?? sample);
     const stored = safeStorage.get(VIEW_KEY);
     if (stored === 'split' || stored === 'write' || stored === 'preview') setView(stored);
-  }, []);
+  }, [sample]);
 
   useEffect(() => {
     const id = setTimeout(() => {
@@ -147,20 +167,20 @@ export default function MarkdownEditor({ ui }: ToolProps<UI>) {
               onClick={() => wrap('[', '](https://example.com)', ui.linkPlaceholder)}
               aria-label={ui.toolbarLink}
             >
-              Link
+              {ui.toolbarLink}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => wrap('`', '`', 'code')} aria-label={ui.toolbarCode}>
               <span class="font-mono">{'<>'}</span>
             </Button>
             <Button size="sm" variant="ghost" onClick={() => prefixLines('- ')} aria-label={ui.toolbarList}>
-              List
+              {ui.toolbarList}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => prefixLines('> ')} aria-label={ui.toolbarQuote}>
-              Quote
+              {ui.toolbarQuote}
             </Button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="secondary" onClick={() => setSource(SAMPLE)}>
+            <Button size="sm" variant="secondary" onClick={() => setSource(sample)}>
               {ui.sample}
             </Button>
             <Button
