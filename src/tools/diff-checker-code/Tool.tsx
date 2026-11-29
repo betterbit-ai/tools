@@ -76,7 +76,14 @@ function Segments({ segments, language, tone }: { segments: Segment[]; language:
     <>
       {segments.map((segment, index) =>
         segment.changed ? (
-          <span key={index} class={tone === 'add' ? 'rounded-sm bg-success-soft' : 'rounded-sm bg-danger-soft'}>
+          <span
+            key={index}
+            class={
+              tone === 'add'
+                ? 'rounded-sm bg-success-soft underline decoration-success decoration-2 underline-offset-2'
+                : 'rounded-sm bg-danger-soft underline decoration-danger decoration-2 underline-offset-2'
+            }
+          >
             <Code text={segment.text || ' '} language={language} />
           </span>
         ) : (
