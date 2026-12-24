@@ -13,6 +13,7 @@ import {
   koreanYearAge,
   nextBirthday,
   ordinalSuffix,
+  sexagenaryYear,
   starSign,
   todayIso,
   weekdayIndex,
@@ -135,6 +136,23 @@ describe('birth-year landing-page facts', () => {
       expect(variant?.content.ko.description).toContain(`연 나이는 ${ages.yearAge}세`);
     }
   });
+
+  it('leads the Korean title with the searched age/grade or 짧은 연도 띠 and stays snippet-sized', () => {
+    const koTitle = (year: number) =>
+      meta.variants?.find((variant) => variant.slug === `${year}-born`)?.content.ko.title ?? '';
+    expect(koTitle(1973)).toBe('73년생 띠는 소띠(계축년) — 1973년생 나이 2026년 만 52~53세');
+    expect(koTitle(2014)).toBe('2014년생 나이 — 12살 학년은 초6(초등학교 6학년), 만 11~12세·말띠');
+    expect(koTitle(2013)).toBe('2013년생 나이 — 13살 학년은 중1(중학교 1학년), 만 12~13세·뱀띠');
+
+    for (const variant of meta.variants ?? []) {
+      const title = variant.content.ko.title;
+      const description = variant.content.ko.description;
+      expect([...title].length, `${variant.slug} title too short`).toBeGreaterThanOrEqual(30);
+      expect([...title].length, `${variant.slug} title too long`).toBeLessThanOrEqual(48);
+      expect([...description].length, `${variant.slug} description`).toBeGreaterThanOrEqual(80);
+      expect([...description].length, `${variant.slug} description`).toBeLessThanOrEqual(140);
+    }
+  });
 });
 
 describe('daysLived', () => {
@@ -189,6 +207,22 @@ describe('zodiacAnimal (띠)', () => {
   it('repeats every 12 years in both directions', () => {
     expect(zodiacAnimal(2008)).toBe('rat');
     expect(zodiacAnimal(1900)).toBe(zodiacAnimal(1900 + 12 * 20));
+  });
+});
+
+describe('sexagenaryYear (60갑자)', () => {
+  it('matches verified anchor years', () => {
+    expect(sexagenaryYear(2024)).toBe('갑진');
+    expect(sexagenaryYear(2025)).toBe('을사');
+    expect(sexagenaryYear(2026)).toBe('병오');
+    expect(sexagenaryYear(1973)).toBe('계축');
+    expect(sexagenaryYear(1963)).toBe('계묘');
+    expect(sexagenaryYear(2014)).toBe('갑오');
+  });
+
+  it('cycles every 60 years', () => {
+    expect(sexagenaryYear(1900)).toBe(sexagenaryYear(1960));
+    expect(sexagenaryYear(1904)).toBe(sexagenaryYear(1964));
   });
 });
 

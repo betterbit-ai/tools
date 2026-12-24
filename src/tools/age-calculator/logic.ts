@@ -209,6 +209,19 @@ export function zodiacAnimal(birthYear: number): ZodiacAnimal {
   return ZODIAC_ANIMALS[index];
 }
 
+const HEAVENLY_STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'] as const;
+const EARTHLY_BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'] as const;
+
+/**
+ * 60갑자 name for a birth year (e.g. 1973 → 계축, 2026 → 병오), using the same plain
+ * solar-calendar year convention as zodiacAnimal. A Jan–early Feb birth can belong to the
+ * previous sexagenary year under the Lunar New Year or 입춘 cutoff — the page says so.
+ */
+export function sexagenaryYear(birthYear: number): string {
+  const index = (((birthYear - 4) % 60) + 60) % 60;
+  return `${HEAVENLY_STEMS[index % 10]}${EARTHLY_BRANCHES[index % 12]}`;
+}
+
 /** True for births in the Jan 1 – Feb 5 window where the plain-calendar zodiac year may be off by one. */
 export function isZodiacBoundaryBirth(month: number, day: number): boolean {
   return month === 1 || (month === 2 && day <= 5);

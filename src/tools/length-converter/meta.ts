@@ -325,9 +325,9 @@ Pace follows the same conversion. A 9:00-minute mile is 5:36 per kilometre, beca
         ],
       },
       ko: {
-        title: '마일 km 변환 — 입력 즉시, 러닝·운전에 유용',
+        title: '5마일은 몇 km? 8.05km — 마일 km 변환 즉시 계산',
         description:
-          '마일을 킬로미터로 입력하는 즉시 변환합니다. 러닝 페이스, 대회 거리, 해외 도로 표지판 환산에 유용합니다.',
+          '5마일은 정확히 8.04672km, 반올림하면 8.05km입니다(1마일=1.609344km). 1.6으로 어림하면 8.00km로 47m 차이가 납니다. 마일을 km로 입력하는 즉시 변환하고 러닝 페이스·대회 거리·도로 표지판도 확인하세요.',
         h1: '마일 km 변환',
         intro: '마일을 킬로미터로 실시간 변환합니다. 1마일은 정확히 1.609344km입니다.',
         sections: [
@@ -375,7 +375,7 @@ export const meta: ToolMeta = {
   category: 'converter',
   icon: 'convert',
   added: '2026-10-11',
-  updated: '2026-11-28',
+  updated: '2026-12-24',
   edges: ['usability'],
   competitors: [
     {

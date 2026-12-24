@@ -106,6 +106,7 @@ The register and the 건축물대장 both list ㎡, and both normally give exclu
 
 const pyeongVariants: ToolVariant[] = SEARCHED_PYEONG.map((py) => {
   const sqm = r2(py * SQUARE_METERS_PER_PYEONG);
+  const exclusive75 = r2(py * SQUARE_METERS_PER_PYEONG * 0.75);
   return {
     slug: `${py}-pyeong`,
     preset: { value: py, unit: 'pyeong' },
@@ -146,8 +147,11 @@ The basis still matters more than the arithmetic. A “${py}-pyeong” advert co
         ],
       },
       ko: {
-        title: `${py}평 몇 제곱미터? — ${sqm}㎡`,
-        description: `${py}평은 ${sqm}㎡입니다(1평 = 400/121 ≈ 3.3058㎡). 전용·공급면적을 구분해 평과 ㎡를 바로 바꿔 보세요.`,
+        title: `${py}평 면적은 ${sqm}㎡ — ${py}평형 전용 약 ${exclusive75}㎡(전용률 75%)`,
+        description:
+          py === 24
+            ? `${py}평은 ${sqm}㎡입니다(1평=400/121≈3.3058㎡). 24평형은 공급면적 기준이라 전용률 75%면 전용 약 ${exclusive75}㎡입니다. 전용 59㎡ 아파트를 24평형이라 부르는 것도 전용률 약 74%입니다. 평↔㎡와 전용·공급면적을 바로 비교하세요.`
+            : `${py}평은 ${sqm}㎡입니다(1평=400/121≈3.3058㎡). 아파트 ${py}평형은 공급면적 기준이라 전용률 75%면 전용 약 ${exclusive75}㎡입니다. 단지별 전용률에 따라 달라지니 전용·공급면적을 넣어 평↔㎡를 바로 비교해 보세요.`,
         h1: `${py}평 몇 ㎡`,
         intro: `${py}평 × 400 ÷ 121 = ${sqm}㎡입니다. 분양 평형은 보통 공급면적, 등기부·건축물대장의 ㎡는 전용면적인 경우가 많으니 같은 기준끼리 비교하세요.`,
         sections: [
@@ -189,7 +193,7 @@ export const meta: ToolMeta = {
   category: 'calculator',
   icon: 'calculator',
   added: '2026-10-14',
-  updated: '2026-11-28',
+  updated: '2026-12-24',
   edges: ['usability'],
   competitors: [
     {

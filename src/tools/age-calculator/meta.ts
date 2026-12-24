@@ -3,6 +3,7 @@ import {
   birthYearAgeRange,
   BIRTH_YEAR_REFERENCE_YEAR,
   koreanSchoolGrade,
+  sexagenaryYear,
   zodiacAnimal,
   type KoreanSchoolGrade,
   type ZodiacAnimal,
@@ -31,6 +32,12 @@ function koSchoolLabel(school: KoreanSchoolGrade): string {
   return `${level} ${school.grade}학년`;
 }
 
+/** Short form Koreans type into search: 초6, 중1, 고1. */
+function koSchoolShort(school: KoreanSchoolGrade): string {
+  const prefix = school.level === 'elementary' ? '초' : school.level === 'middle' ? '중' : '고';
+  return `${prefix}${school.grade}`;
+}
+
 function enSchoolLabel(school: KoreanSchoolGrade): string {
   const level =
     school.level === 'elementary' ? 'elementary school' : school.level === 'middle' ? 'middle school' : 'high school';
@@ -47,8 +54,12 @@ const variants: ToolVariant[] = Array.from(
     const birthYear = BIRTH_YEAR_START + index;
     const ages = birthYearAgeRange(birthYear, BIRTH_YEAR_REFERENCE_YEAR);
     const zodiac = ZODIAC_LABELS[zodiacAnimal(birthYear)];
+    const previousZodiac = ZODIAC_LABELS[zodiacAnimal(birthYear - 1)];
+    const sexagenary = sexagenaryYear(birthYear);
+    const shortYear = String(birthYear % 100).padStart(2, '0');
     const school = koreanSchoolGrade(birthYear, BIRTH_YEAR_REFERENCE_YEAR);
     const koSchool = school ? koSchoolLabel(school) : null;
+    const koSchoolShortLabel = school ? koSchoolShort(school) : null;
     const enSchool = school ? enSchoolLabel(school) : null;
 
     const timeline = [0, 1, 2, 3, 4].map((offset) => {
@@ -105,10 +116,18 @@ The same birth year also fixes the school timeline. Under Article 13 of the Elem
           ],
         },
         ko: {
-          title: `${birthYear}년생 나이 — ${BIRTH_YEAR_REFERENCE_YEAR}년 만 ${ages.beforeBirthday}~${ages.fromBirthday}세·${zodiac.ko}${koSchool ? `·${koSchool}` : ''}`,
-          description: `${BIRTH_YEAR_REFERENCE_YEAR}년 기준 ${birthYear}년생은 생일 전 만 ${ages.beforeBirthday}세, 생일부터 만 ${ages.fromBirthday}세이며 연 나이는 ${ages.yearAge}세입니다. ${zodiac.ko}${koSchool ? `이며 통상 ${koSchool}` : ''}입니다. 법제처·초중등교육법 기준입니다.`,
+          title: school
+            ? `${birthYear}년생 나이 — ${ages.fromBirthday}살 학년은 ${koSchoolShortLabel}(${koSchool}), 만 ${ages.beforeBirthday}~${ages.fromBirthday}세·${zodiac.ko}`
+            : `${shortYear}년생 띠는 ${zodiac.ko}(${sexagenary}년) — ${birthYear}년생 나이 ${BIRTH_YEAR_REFERENCE_YEAR}년 만 ${ages.beforeBirthday}~${ages.fromBirthday}세`,
+          description: school
+            ? `${BIRTH_YEAR_REFERENCE_YEAR}년 기준 ${birthYear}년생(${shortYear}년생)은 생일 전 만 ${ages.beforeBirthday}세, 생일부터 만 ${ages.fromBirthday}세이며 연 나이는 ${ages.yearAge}세입니다. ${
+                school.level === 'elementary'
+                  ? `${ages.fromBirthday}살 학년은 통상 ${koSchoolShortLabel}(${koSchool})이고`
+                  : `${koSchoolShortLabel} 나이는 연 나이 ${ages.fromBirthday}살이고 통상 ${koSchool}이며`
+              } 띠는 ${zodiac.ko}입니다. 생일을 넣으면 오늘 기준 만 나이를 바로 계산합니다.`
+            : `${birthYear}년생(${shortYear}년생)은 ${sexagenary}년 ${zodiac.ko}입니다. ${BIRTH_YEAR_REFERENCE_YEAR}년 기준 생일 전 만 ${ages.beforeBirthday}세, 생일부터 만 ${ages.fromBirthday}세이고 연 나이는 ${ages.yearAge}세(세는 나이 ${BIRTH_YEAR_REFERENCE_YEAR - birthYear + 1}세)입니다. 1~2월 초 출생은 입춘·음력 기준으로 ${previousZodiac.ko}가 될 수 있습니다. 생일을 넣으면 바로 계산합니다.`,
           h1: `${birthYear}년생 나이`,
-          intro: `${BIRTH_YEAR_REFERENCE_YEAR}년 ${birthYear}년생은 생일 전 만 ${ages.beforeBirthday}세, 생일부터 만 ${ages.fromBirthday}세이고 연 나이는 ${ages.yearAge}세이며 ${zodiac.ko}입니다.${koSchool ? ` 통상 ${koSchool}입니다.` : ''} 만 나이는 법제처 「만 나이 통일」 공식 계산식을 적용했습니다.${school ? ` 학년은 국가법령정보센터의 ${BIRTH_YEAR_REFERENCE_YEAR}년 시행 「초·중등교육법」 제13조·제24조·제39조·제42조·제46조에 따른 통상 입학과 6·3·3년 수업연한 기준이며, 조기입학·입학연기·유급이면 달라질 수 있습니다.` : ''} 띠는 대한민국 정책브리핑의 2026년 병오년(말띠) 자료와 12지 순환을 기준으로 계산했습니다. 아래에 생일을 넣으면 오늘 기준 정확한 나이를 확인할 수 있습니다.`,
+          intro: `${BIRTH_YEAR_REFERENCE_YEAR}년 ${birthYear}년생(${shortYear}년생)은 생일 전 만 ${ages.beforeBirthday}세, 생일부터 만 ${ages.fromBirthday}세이고 연 나이는 ${ages.yearAge}세이며 ${zodiac.ko}입니다.${koSchool ? ` 통상 ${koSchoolShortLabel}(${koSchool})입니다.` : ''} 만 나이는 법제처 「만 나이 통일」 공식 계산식을 적용했습니다.${school ? ` 학년은 국가법령정보센터의 ${BIRTH_YEAR_REFERENCE_YEAR}년 시행 「초·중등교육법」 제13조·제24조·제39조·제42조·제46조에 따른 통상 입학과 6·3·3년 수업연한 기준이며, 조기입학·입학연기·유급이면 달라질 수 있습니다.` : ''} 띠는 대한민국 정책브리핑의 2026년 병오년(말띠) 자료와 12지 순환을 기준으로 계산했습니다. 아래에 생일을 넣으면 오늘 기준 정확한 나이를 확인할 수 있습니다.`,
           sections: [
             {
               heading: `${birthYear}년생, 해마다 나이는 이렇게 바뀝니다`,
@@ -137,8 +156,8 @@ The same birth year also fixes the school timeline. Under Article 13 of the Elem
               a: `통상 ${elementaryEntry}년 3월에 초등학교에 입학하고, ${highSchoolGraduation}년 2월에 고등학교를 졸업합니다. 조기입학·입학연기·유급·유학이 있으면 달라지므로 정확한 학력은 학교생활기록부로 확인해야 합니다.`,
             },
             {
-              q: `${birthYear}년생 띠는 무엇인가요?`,
-              a: `${birthYear}년은 양력 기준 ${zodiac.ko}입니다. 1월이나 2월 초에 태어났다면 음력 설이나 절기 입춘(2월 3~5일경)을 기준으로 앞 해의 띠가 될 수 있습니다.`,
+              q: `${birthYear}년생(${shortYear}년생) 띠는 무엇인가요?`,
+              a: `${birthYear}년은 양력 기준 ${sexagenary}년 ${zodiac.ko}입니다. 1월이나 2월 초에 태어났다면 음력 설이나 절기 입춘(2월 3~5일경)을 기준으로 앞 해의 ${previousZodiac.ko}가 될 수 있습니다.`,
             },
           ],
         },
@@ -152,7 +171,7 @@ export const meta: ToolMeta = {
   category: 'time',
   icon: 'cake',
   added: '2026-10-11',
-  updated: '2026-11-28',
+  updated: '2026-12-24',
   edges: ['usability', 'features'],
   competitors: [
     {
