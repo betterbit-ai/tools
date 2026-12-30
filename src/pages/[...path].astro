@@ -14,6 +14,7 @@ import ToolPage from '../components/site/ToolPage.astro';
 import ToolCard from '../components/site/ToolCard.astro';
 import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import Icon from '../components/site/Icon.astro';
+import FavoriteTools from '../components/site/FavoriteTools.astro';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../i18n/locales';
 import { t } from '../i18n/ui';
 import { localePath } from '../lib/urls';
@@ -97,7 +98,9 @@ const categoryTools =
     brandTitle={false}
     jsonLd={[websiteLd(locale, t(locale, 'site.description'))]}
   >
+    <script type="application/json" id="recent-tools-index" set:html={JSON.stringify(recentTools)} />
     <div class="mx-auto max-w-5xl px-4">
+      <FavoriteTools locale={locale} />
       <section class="pt-14 pb-10 max-w-2xl">
         <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-balance">{t(locale, 'home.h1')}</h1>
         <p class="mt-4 text-lg text-muted text-pretty">{t(locale, 'site.description')}</p>
@@ -175,7 +178,6 @@ const categoryTools =
     </div>
 
     <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
-    <script type="application/json" id="recent-tools-index" set:html={JSON.stringify(recentTools)} />
     <script>
       interface SearchEntry {
         url: string;

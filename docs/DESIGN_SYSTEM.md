@@ -59,7 +59,7 @@
 
 ```
 Breadcrumb  (홈 › 카테고리 › 도구 [› 변형])
-H1 + tagline
+H1 + tagline + 즐겨찾기 버튼   (별표한 도구는 홈 맨 위에 표시, localStorage)
 Edge 배지   (meta.edges → "브라우저에서 처리", "가입 없음" …)
 ┌──────────── Panel (Tool.tsx) ────────────┐
 │  입력 영역              │  설정/결과 영역 │   ← lg 이상에서 2열, 모바일은 세로 쌓기

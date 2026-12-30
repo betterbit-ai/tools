@@ -1,0 +1,55 @@
+---
+/** Star toggle on every tool page. Favorites live in localStorage and are listed by FavoriteTools.astro. */
+import Icon from './Icon.astro';
+import type { Locale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  slug: string;
+  locale: Locale;
+}
+const { slug, locale } = Astro.props;
+---
+
+<div class="shrink-0">
+  <button
+    type="button"
+    data-favorite-tool={slug}
+    aria-pressed="false"
+    title={t(locale, 'tool.favorite')}
+    class="group inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-line bg-surface text-sm font-medium text-muted transition-colors hover:border-line-strong hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent sm:px-3"
+  >
+    <Icon name="star" size={18} class="group-aria-pressed:fill-current" />
+    <span class="sr-only sm:not-sr-only">{t(locale, 'tool.favorite')}</span>
+  </button>
+</div>
+<p
+  data-favorite-error
+  data-message={t(locale, 'tool.favoriteError')}
+  role="status"
+  class="basis-full text-sm text-danger empty:hidden"
+></p>
+
+<script>
+  import { safeStorage } from '../../lib/browser';
+  import { FAVORITE_TOOLS_STORAGE_KEY, parseFavoriteToolSlugs, toggleFavoriteTool } from '../../lib/favoriteTools';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-favorite-tool]');
+  const error = document.querySelector<HTMLElement>('[data-favorite-error]');
+  const slug = button?.dataset.favoriteTool;
+
+  if (button && error && slug) {
+    const read = () => parseFavoriteToolSlugs(safeStorage.get(FAVORITE_TOOLS_STORAGE_KEY));
+    const sync = () => button.setAttribute('aria-pressed', String(read().includes(slug)));
+
+    button.addEventListener('click', () => {
+      const saved = safeStorage.trySet(FAVORITE_TOOLS_STORAGE_KEY, JSON.stringify(toggleFavoriteTool(read(), slug)));
+      error.textContent = saved ? '' : (error.dataset.message ?? '');
+      sync();
+    });
+    // Starred in another tab, or restored by the back button from an older snapshot.
+    window.addEventListener('storage', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+  }
+</script>

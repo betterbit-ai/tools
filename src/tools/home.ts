@@ -19,7 +19,7 @@ export interface RecentToolEntry {
   tagline: string;
 }
 
-/** Localized data for the client-only recently used tools row. */
+/** Localized data for the client-only favorites and recently used tools rows. */
 export function recentToolsIndex(tools: ToolData[], locale: Locale): RecentToolEntry[] {
   return tools.map((tool) => ({
     slug: tool.meta.slug,
